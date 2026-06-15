@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Calculadora de Pegada Ecológica Agrícola</title>
+   <style>
+       :root {
+           --primary-color: #2e7d32;
+           --secondary-color: #4caf50;
+           --background-color: #f1f8e9;
+           --text-color: #333;
+           --card-bg: #ffffff;
+       }
+
+
+       body {
+           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+           background-color: var(--background-color);
+           color: var(--text-color);
+           margin: 0;
+           padding: 20px;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           min-height: 100vh;
+       }
+
+
+       .container {
+           background-color: var(--card-bg);
+           padding: 30px;
+           border-radius: 12px;
+           box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+           max-width: 600px;
+           width: 100%;
+       }
+
+
+       h1 {
+           color: var(--primary-color);
+           text-align: center;
+           margin-bottom: 10px;
+       }
+
+
+       p.description {
+           text-align: center;
+           color: #666;
+           margin-bottom: 30px;
+       }
+
+
+       .form-group {
+           margin-bottom: 20px;
+       }
+
+
+       label {
+           display: block;
+           font-weight: 600;
+           margin-bottom: 8px;
+           color: var(--primary-color);
+       }
+
+
+       select, input[type="number"] {
+           width: 100%;
+           padding: 10px;
+           border: 2px solid #cbd5e1;
+           border-radius: 6px;
+           box-sizing: border-box;
+           font-size: 16px;
+           transition: border-color 0.3s;
+       }
+
+
+       select:focus, input[type="number"]:focus {
+           border-color: var(--secondary-color);
+           outline: none;
+       }
+
+
+       button {
+           width: 100%;
+           background-color: var(--primary-color);
+           color: white;
+           border: none;
+           padding: 12px;
+           font-size: 18px;
+           font-weight: bold;
+           border-radius: 6px;
+           cursor: pointer;
+           transition: background-color 0.3s;
+           margin-top: 10px;
+       }
+
+
+       button:hover {
+           background-color: var(--secondary-color);
+       }
+
+
+       .result-box {
+           margin-top: 30px;
+           padding: 20px;
+           border-radius: 8px;
+           background-color: #f9f9f9;
+           border-left: 5px solid #ccc;
+           display: none;
+       }
+
+
+       .result-box.low {
+           border-left-color: #4caf50;
+           background-color: #e8f5e9;
+       }
+
+
+       .result-box.medium {
+           border-left-color: #ff9800;
+           background-color: #fff3e0;
+       }
+
+
+       .result-box.high {
+           border-left-color: #f44336;
+           background-color: #ffebee;
+       }
+
+
+       .result-title {
+           font-size: 20px;
+           font-weight: bold;
+           margin-bottom: 10px;
+       }
+   </style>
+</head>
+<body>
+
+
+<div class="container">
+   <h1>Pegada Ecológica Agrícola</h1>
+   <p class="description">Meça o impacto ambiental estimado da sua produção agrícola.</p>
+
+
+   <form id="calcForm">
+       <div class="form-group">
+           <label for="fertilizer">1. Que tipo de fertilizante é majoritariamente usado?</label>
+           <select id="fertilizer" required>
+               <option value="1">Apenas Orgânicos / Compostagem (Baixo impacto)</option>
+               <option value="3">Misto (Orgânicos e Sintéticos moderados)</option>
+               <option value="5">Altamente Sintéticos/Nitrogenados (Alto impacto)</option>
+           </select>
+       </div>
+
+
+       <div class="form-group">
+           <label for="water">2. Como funciona o sistema de irrigação?</label>
+           <select id="water" required>
+               <option value="1">Gotejamento, captação de chuva ou sequeiro</option>
+               <option value="3">Aspersão convencional moderada</option>
+               <option value="5">Inundação ou uso intensivo de água sem controle</option>
+           </select>
+       </div>
+
+
+       <div class="form-group">
+           <label for="land">3. Histórico da área de cultivo:</label>
+           <select id="land" required>
+               <option value="1">Área antiga consolidada / Sistema Agroflorestal (SAF)</option>
+               <option value="3">Área convertida de pastagem degradada</option>
+               <option value="5">Área recentemente desmatada ou convertida de vegetação nativa</option>
+           </select>
+       </div>
+
+
+       <div class="form-group">
+           <label for="transport">4. Destino principal da produção (Transporte):</label>
+           <select id="transport" required>
+               <option value="1">Mercado local / Comunidade regional (Cadeia curta)</option>
+               <option value="3">Distribuição nacional (Grandes centros urbanos)</option>
+               <option value="5">Exportação internacional (Logística complexa)</option>
+           </select>
+       </div>
+
+
+       <button type="button" onclick="calcularPegada()">Calcular Impacto</button>
+   </form>
+
+
+   <div id="result" class="result-box">
+       <div id="resultTitle" class="result-title"></div>
+       <p id="resultDesc"></p>
+   </div>
+</div>
+
+
+<script>
+   function calcularPegada() {
+       // Obter valores selecionados
+       const fertilizer = parseInt(document.getElementById('fertilizer').value);
+       const water = parseInt(document.getElementById('water').value);
+       const land = parseInt(document.getElementById('land').value);
+       const transport = parseInt(document.getElementById('transport').value);
+
+
+       // Soma simples dos pontos (mínimo 4, máximo 20)
+       const totalScore = fertilizer + water + land + transport;
+
+
+       const resultDiv = document.getElementById('result');
+       const resultTitle = document.getElementById('resultTitle');
+       const resultDesc = document.getElementById('resultDesc');
+
+
+       // Resetar classes anteriores
+       resultDiv.className = "result-box";
+       resultDiv.style.display = "block";
+
+
+       // Lógica de classificação do impacto
+       if (totalScore <= 8) {
+           resultDiv.classList.add('low');
+           resultTitle.innerText = "Sua Pegada Ecológica é: BAIXA 🌱";
+           resultDesc.innerText = `Pontuação: ${totalScore}/20. Parabéns! Suas práticas agrícolas estão alinhadas com a sustentabilidade regenerativa. O uso de recursos é otimizado e as emissões de carbono são mínimas.`;
+       } else if (totalScore <= 14) {
+           resultDiv.classList.add('medium');
+           resultTitle.innerText = "Sua Pegada Ecológica é: MÉDIA ⚠️";
+           resultDesc.innerText = `Pontuação: ${totalScore}/20. Suas práticas possuem um equilíbrio moderado, mas há espaço para melhorias. Considere adotar técnicas de agricultura de precisão ou migrar parcialmente para insumos biológicos para diminuir o impacto.`;
+       } else {
+           resultDiv.classList.add('high');
+           resultTitle.innerText = "Sua Pegada Ecológica é: ALTA 🚨";
+           resultDesc.innerText = `Pontuação: ${totalScore}/20. Atenção! O modelo atual consome muitos recursos naturais e gera altas emissões de carbono. Práticas como o uso de fertilizantes químicos sintéticos pesados e cadeias longas de transporte aumentam drasticamente a pegada. Recomendamos avaliar sistemas como ILPF ou Agricultura ABC.`;
+       }
+   }
+</script>
+
+
+</body>
+</html>
